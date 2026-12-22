@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block judul %}Data Publik (CSR){% endblock %}
+{% block isi %}
+<h1>Transparansi pengaduan <small>Client-Side Rendering</small></h1>
+<p class="redup">HTML awal kosong. Browser mengambil <code>/api/statistik</code> lalu merakit tampilan.</p>
+<div class="angka" id="angka"><p>Memuat…</p></div>
+<div class="gulir"><table>
+  <thead><tr><th>Tanggal</th><th>Kategori</th><th>Prioritas</th><th>Instansi</th><th>Status</th></tr></thead>
+  <tbody id="daftar"></tbody>
+</table></div>
+<script src="/static/csr.js" defer></script>
+{% endblock %}

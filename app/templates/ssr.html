@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block judul %}Data Publik (SSR){% endblock %}
+{% block isi %}
+<h1>Transparansi pengaduan <small>Server-Side Rendering</small></h1>
+<p class="redup">Angka dan daftar di bawah sudah ada di dalam HTML yang dikirim server.</p>
+<div class="angka">
+  <div class="kartu"><b>{{ rekap.total }}</b>Total laporan</div>
+  {% for s in ['DITERIMA','DIPROSES','SELESAI','DITOLAK'] %}
+  <div class="kartu"><b>{{ rekap.per_status.get(s, 0) }}</b>{{ s|title }}</div>
+  {% endfor %}
+</div>
+<div class="gulir"><table>
+  <thead><tr><th>Tanggal</th><th>Kategori</th><th>Prioritas</th><th>Instansi</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for l in rekap.terbaru %}
+    <tr><td>{{ l.tanggal }}</td><td>{{ l.kategori }}</td><td>{{ l.prioritas }}</td><td>{{ l.instansi }}</td><td><span class="label {{ l.status }}">{{ l.status }}</span></td></tr>
+  {% else %}
+    <tr><td colspan="5">Belum ada laporan.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

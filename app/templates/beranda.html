@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block judul %}Buat Laporan{% endblock %}
+{% block isi %}
+<div class="dua">
+  <section class="intro">
+    <h1>Sampaikan masalah di lingkunganmu.</h1>
+    <p>Jalan rusak, sampah menumpuk, atau pelayanan yang lambat. Laporan dikelompokkan otomatis dan diteruskan ke instansi terkait.</p>
+    <ol>
+      <li><b>Tulis laporan</b> lengkap dengan lokasinya.</li>
+      <li><b>Simpan kode tiket</b> yang muncul setelah dikirim.</li>
+      <li><b>Lacak perkembangannya</b> kapan saja di menu Lacak.</li>
+    </ol>
+    <p class="redup">Nama dan nomor HP tidak ditampilkan di halaman publik.</p>
+  </section>
+  <form id="form-laporan" class="kartu">
+    <label>Nama lengkap<input name="nama" required minlength="3" maxlength="80" autocomplete="name"></label>
+    <label>Nomor HP<input name="kontak" required pattern="08[0-9]{8,11}" inputmode="numeric" placeholder="081234567890"></label>
+    <label>Judul laporan<input name="judul" required minlength="5" maxlength="120" placeholder="Jalan berlubang di depan sekolah"></label>
+    <label>Lokasi<input name="lokasi" required minlength="5" maxlength="150" placeholder="Jl. Sultan Alauddin, depan SDN 1"></label>
+    <label>Isi laporan<textarea name="isi" required minlength="20" maxlength="2000" rows="5"></textarea></label>
+    <label class="unggah">Foto bukti (opsional)
+      <input type="file" id="foto" accept="image/jpeg,image/png,image/webp">
+      <small>JPG, PNG, atau WEBP. Hanya dapat dilihat petugas.</small>
+    </label>
+    <figure id="pratinjau" hidden><img alt="Pratinjau foto bukti"><button type="button" class="kedua">Hapus foto</button></figure>
+    <button>Kirim laporan</button>
+    <div id="hasil" role="status"></div>
+  </form>
+</div>
+<script src="/static/beranda.js" defer></script>
+{% endblock %}
