@@ -1,70 +1,68 @@
-# SuaraWarga - Sistem Pengaduan Masyarakat
+# SuaraWarga — Sistem Pengaduan Masyarakat
 
 Proyek Final Pemrograman Lanjut. Nama: [isi nama] · NIM: [isi NIM] · Kelas: [isi kelas]
 
-Warga mengirim laporan, sistem mengelompokkannya otomatis, petugas menindaklanjuti,
-dan publik dapat memantau rekapnya secara langsung.
+Warga mengirim laporan, sistem mengelompokkannya, petugas menindaklanjuti, dan publik memantau
+rekapnya secara langsung. Python (FastAPI, SQLAlchemy, Alembic, PostgreSQL) dan JavaScript
+(Node.js, Express, WebSocket).
 
-## Menjalankan
+## Menjalankan dengan Docker (paling mudah)
+
+```bash
+cp .env.example .env      # Windows: copy .env.example .env
+# isi ADMIN_PASSWORD di .env (minimal 8 karakter)
+docker compose up --build
+```
+Buka http://localhost:3000, login di `/admin` dengan `admin` dan password tadi.
+
+## Menjalankan tanpa Docker
+
+Perlu Python 3.12+, Node.js 22+, dan PostgreSQL. Buat database `suarawarga`, lalu isi
+`DATABASE_URL`, `ADMIN_PASSWORD`, dan `INTERNAL_KEY` di `.env`.
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate   |  Mac/Linux: source .venv/bin/activate
-pip install -r requirements-dev.txt
-cp .env.example .env        # lalu isi ADMIN_TOKEN
-python -m uvicorn app.main:app --reload
-python -m pytest -q
+.venv\Scripts\activate          # Mac/Linux: source .venv/bin/activate
+pip install -r backend/requirements-dev.txt
+npm ci
+alembic upgrade head
+python -m backend.scripts.seed
+python -m uvicorn backend.main:create_app --factory --port 8000    # terminal 1
+npm start                                                          # terminal 2
 ```
 
-Buka http://127.0.0.1:8000 (dokumentasi API di `/docs`).
+## Pengujian
 
-## Halaman
-
-| Alamat | Isi |
-|---|---|
-| `/` | Form pengaduan |
-| `/lacak` | Lacak dengan kode tiket |
-| `/ssr`, `/csr` | Data publik, dua strategi rendering |
-| `/monitoring` | Dashboard real-time (WebSocket) |
-| `/admin` | Panel petugas: foto bukti, status, arsip |
-| `/docs` | Swagger UI |
+```bash
+pytest -q          # memakai SQLite sementara; isi TEST_DATABASE_URL untuk PostgreSQL
+ruff check .
+npm run lint
+npm test
+python -m backend.demo_solid
+python -m backend.scripts.cek_token
+```
+`TEST_DATABASE_URL` harus database khusus uji, karena isinya dihapus.
 
 ## Struktur
 
 ```
-app/
-  presentation/    API, halaman, WebSocket, validasi request
-  business_logic/  aturan bisnis, interface, statistik
-  data_access/     skema dan query SQLite
-  ai/              evaluator AI, retry, fallback
-  infrastructure/  log JSON, koneksi WebSocket
-  container.py     perakitan dependency
-tests/             pengujian otomatis
+backend/            presentation, business_logic, data_access, models, schemas,
+                    audit_log, ai_evaluator, retry_fallback, scripts, tests
+frontend/           server Express: SSR, CSR, halaman, proxy API
+websocket-server/   WebSocket, pengguna online, server push
+database/migrations/  Alembic
+docs/               PRD, API, diagram, hasil Lighthouse
+logs/               audit.jsonl dan layanan.jsonl (dibuat saat berjalan)
 ```
 
-## Penerapan 10 modul
+Di lingkungan produksi, `start.sh` menjalankan FastAPI (hanya di 127.0.0.1) dan Node.js dalam
+satu layanan, sehingga cukup satu domain.
 
-| Modul | Materi | Lokasi |
-|---|---|---|
-| 1 | namedtuple, Counter, defaultdict, set, ABC | `business_logic/entities.py`, `statistik.py` |
-| 2 | SRP, OCP, LSP | `ai/`, `business_logic/` |
-| 3 | SOLID lengkap | `business_logic/interfaces.py`, `container.py` |
-| 4 | .env, .gitignore, audit log, Git | `config.py`, `infrastructure/json_log.py` |
-| 5 | Arsitektur tiga lapis | `presentation/`, `business_logic/`, `data_access/` |
-| 6 | FastAPI, Pydantic, 201/422, Swagger | `presentation/schemas.py`, `api.py` |
-| 7 | Adapter AI, keluaran terstruktur | `ai/adapters.py`, `ai/schemas.py` |
-| 8 | Retry, fallback, log JSON | `ai/resilient.py` |
-| 9 | WebSocket, server push | `presentation/realtime.py`, `main.py` |
-| 10 | CSR, SSR, FCP, LCP | `presentation/web.py`, `static/common.js` |
+## Deploy ke Railway
 
-## Database
+1. Tambahkan database PostgreSQL ke proyek Railway.
+2. Pada layanan aplikasi isi `DATABASE_URL=${{Postgres.DATABASE_URL}}` dan `ADMIN_PASSWORD`.
+3. Push ke `main`. Data SQLite lama di `DATABASE_PATH` dipindahkan otomatis satu kali.
 
-```
-laporan (kode PK, nama, kontak, judul, isi, lokasi, kategori, prioritas,
-         instansi, ringkasan, sumber_analisis, status, dibuat, diubah)
-   1 ── banyak
-riwayat (id PK, kode FK -> laporan.kode, status, catatan, waktu)
-   1 ── 0..1
-foto    (kode PK/FK, mime, data)
-arsip   (kode PK/FK, waktu)
-```
+Dokumen: [PRD](docs/PRD.md) · [API](docs/API-Documentation.md) · [ERD](docs/ERD.png) ·
+[Class Diagram](docs/ClassDiagram.png) · [Use Case](docs/UseCase.png)

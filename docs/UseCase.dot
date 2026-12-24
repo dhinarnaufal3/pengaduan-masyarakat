@@ -1,0 +1,9 @@
+digraph U { graph [rankdir=LR, dpi=130, nodesep=0.18, ranksep=1.6]; node [fontname="Helvetica", fontsize=11]; edge [arrowhead=none];
+node [shape=box, style="rounded,filled", fillcolor="#fde68a"]; warga [label="Warga"]; petugas [label="Petugas"]; admin [label="Admin"];
+subgraph cluster_s { label="SuaraWarga"; fontname="Helvetica"; node [shape=ellipse, style=filled, fillcolor="#e0e7ff"];
+ u1[label="Kirim laporan + foto"]; u2[label="Lacak laporan"]; u3[label="Lihat data publik (SSR/CSR)"]; u4[label="Pantau monitoring real-time"];
+ u5[label="Login / logout"]; u6[label="Lihat dashboard dan detail"]; u7[label="Ubah data dan status laporan"]; u8[label="Arsipkan / pulihkan"]; u9[label="Nilai laporan dengan AI"]; u10[label="Ekspor laporan CSV/JSON"];
+ u11[label="Hapus laporan"]; u12[label="Kelola akun"]; u13[label="Kelola kategori"]; u14[label="Lihat audit log"]; u15[label="Simulasi gangguan AI"];
+ a1[label="Klasifikasi otomatis (retry + fallback)", fillcolor="#f1f5f9"]; }
+warga->{u1 u2 u3 u4}; petugas->{u5 u6 u7 u8 u9 u10}; admin->petugas [arrowhead=onormal, constraint=false]; admin->{u11 u12 u13 u14 u15};
+u1->a1 [style=dashed, arrowhead=vee, label="«include»", fontname="Helvetica", fontsize=9]; }
