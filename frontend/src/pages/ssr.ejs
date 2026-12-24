@@ -1,0 +1,25 @@
+<%- include('kepala') %>
+<h1>Transparansi pengaduan <small>Server-Side Rendering</small></h1>
+<p class="redup">Angka dan daftar di bawah sudah ada di dalam HTML yang dikirim server.</p>
+<% if (!rekap) { %>
+<p class="galat">Data belum bisa diambil. Coba muat ulang beberapa saat lagi.</p>
+<% } else { %>
+<div class="angka">
+  <div class="kartu"><b><%= rekap.total %></b>Total laporan</div>
+  <% for (const s of ['Diterima','Diproses','Selesai','Ditolak']) { %>
+  <div class="kartu"><b><%= rekap.per_status[s.toUpperCase()] || 0 %></b><%= s %></div>
+  <% } %>
+</div>
+<div class="gulir"><table>
+  <thead><tr><th>Tanggal</th><th>Kategori</th><th>Prioritas</th><th>Instansi</th><th>Status</th></tr></thead>
+  <tbody>
+  <% for (const l of rekap.terbaru) { %>
+    <tr><td><%= l.tanggal %></td><td><%= l.kategori %></td><td><%= l.prioritas %></td><td><%= l.instansi %></td><td><span class="label <%= l.status %>"><%= l.status %></span></td></tr>
+  <% } %>
+  <% if (!rekap.terbaru.length) { %>
+    <tr><td colspan="5">Belum ada laporan.</td></tr>
+  <% } %>
+  </tbody>
+</table></div>
+<% } %>
+<%- include('kaki') %>

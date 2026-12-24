@@ -1,0 +1,24 @@
+<%- include('kepala') %>
+<h1>Monitoring langsung</h1>
+<p class="redup" id="koneksi">Menghubungkan…</p>
+<div class="angka">
+  <div class="kartu"><b id="online">0</b>Pengguna online</div>
+  <div class="kartu"><b id="total">0</b>Total laporan</div>
+  <div class="kartu"><b id="request">0</b>Request tercatat</div>
+  <div class="kartu"><b id="unik">0</b>Pengunjung unik</div>
+  <div class="kartu"><b id="mode">-</b>Mode AI</div>
+</div>
+<div class="dua">
+  <section class="kartu"><h2>Riwayat pesan</h2>
+    <p class="redup">Anda: <b id="nama">-</b></p>
+    <div class="baris"><button type="button" class="kedua kecil" data-aksi="pantau">Kirim: sedang memantau</button>
+    <button type="button" class="kedua kecil" data-aksi="segarkan">Kirim: data diperbarui</button></div>
+    <pre id="pesan"></pre></section>
+  <section class="kartu"><h2>Data otomatis (server push 5 detik)</h2><pre id="push">Menunggu kiriman pertama…</pre></section>
+  <section class="kartu"><h2>Laporan per kategori</h2><div id="kategori"></div></section>
+  <section class="kartu"><h2>Laporan masuk (push)</h2><ul id="masuk"><li class="redup">Belum ada kiriman baru.</li></ul></section>
+  <section class="kartu"><h2>Frekuensi status HTTP</h2><pre id="status"></pre></section>
+  <section class="kartu"><h2>Log JSON (retry dan fallback)</h2><pre id="kejadian"></pre></section>
+</div>
+<script src="/static/monitoring.js" defer></script>
+<%- include('kaki') %>
