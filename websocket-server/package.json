@@ -1,0 +1,13 @@
+{
+  "name": "suarawarga-websocket",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "realtime.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}

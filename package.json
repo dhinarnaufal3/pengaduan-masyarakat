@@ -1,0 +1,24 @@
+{
+  "name": "suarawarga",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "websocket-server"
+  ],
+  "scripts": {
+    "start": "node frontend/server.js",
+    "lint": "eslint frontend websocket-server",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
