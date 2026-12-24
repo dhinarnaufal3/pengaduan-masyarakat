@@ -1,0 +1,5 @@
+line-length = 100
+extend-exclude = ["node_modules"]
+
+[lint]
+select = ["E", "F", "W", "I", "B"]
